@@ -5,7 +5,7 @@ const heroData = {
     "Selamat Datang di Portofolio Saya 👋"
   ],
   description:
-    "Saya membuat antarmuka pengguna dengan semangat puisi dan logika. Membawa desain ke dalam bentuk yang dapat Anda rasakan di layar.",
+    "Selamat datang di portofolio saya! Saya seorang mahasiswa informatika yang memiliki minat dalam pengembangan aplikasi, sistem informasi, dan teknologi digital. Di sini, Anda akan menemukan berbagai proyek yang telah saya kerjakan, keterampilan teknis yang saya kuasai, serta pengalaman saya dalam dunia teknologi. Terima kasih telah mengunjungi portofolio saya, dan jangan ragu untuk menghubungi saya jika Anda tertarik untuk bekerja sama atau ingin mengetahui lebih lanjut tentang saya!",
   ctaPrimary: {
     label: "Download CV",
     href: "/cv",
@@ -82,7 +82,7 @@ const heroData = {
       label: "Tailwind",
     },
   ],
-  image: "/assets/selko.png",
+  image: "/assets/image copy 2.png",
 };
 
 export { heroData };
