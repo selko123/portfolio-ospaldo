@@ -67,7 +67,7 @@ const certificationsData = [
         id: 1,
         name: "AI Fluency Training",
         issuer: "Microsoft dan International Organisation of Employers (IOE)",
-        year: "2025",
+        year: "2026",
         description: " Sertifikasi ini diberikan kepada individu yang telah menyelesaikan pelatihan intensif tentang kecerdasan buatan, menunjukkan pemahaman mendalam tentang konsep AI, algoritma, dan penerapannya dalam berbagai industri.",
         image: "/assets/AI.png",
         icon: "bx-badge-check",
