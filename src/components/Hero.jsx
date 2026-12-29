@@ -42,6 +42,41 @@ const Hero = () => {
     return () => clearInterval(cursorTimer);
   }, []);
 
+  const renderProfileImage = () => (
+    <div className="relative flex justify-center items-center my-6 lg:my-0">
+      <div className="relative z-10">
+        <img
+          src={heroData.image}
+          alt={heroData.greeting}
+          className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl dark:shadow-gray-900/50 border-8 border-white dark:border-gray-800 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300"
+        />
+      </div>
+
+      {heroData.floatingIcons.map((tech, index) => {
+        const positions = [
+          "top-0 left-10 sm:left-20",
+          "top-0 right-0",
+          "bottom-0 left-4 sm:left-10",
+          "bottom-6 right-6 sm:bottom-10 sm:right-12",
+          "top-16 left-0 sm:top-20",
+        ];
+        return (
+          <div
+            key={tech.id}
+            className={`absolute ${positions[index]} w-12 h-12 sm:w-16 sm:h-16 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 flex items-center justify-center hover:scale-110 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-float cursor-pointer`}
+            style={{
+              animationDelay: `${index * 0.5}s`,
+            }}
+          >
+            <i
+              className={`${tech.icon} text-xl sm:text-2xl text-gray-700 dark:text-gray-300`}
+            ></i>
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
     <section
       id={heroData.id}
@@ -68,6 +103,8 @@ const Hero = () => {
                   </span>
                 </h2>
               </div>
+
+              <div className="block lg:hidden">{renderProfileImage()}</div>
 
               <div className="max-w-lg space-y-5">
                 <h3 className="text-xl lg:text-2xl font-bold text-gray-900 dark:text-white">
@@ -154,40 +191,8 @@ const Hero = () => {
               </div>
             </div>
 
-            <div
-              className="relative flex justify-center items-center"
-              data-aos="fade-right"
-            >
-              <div className="relative z-10">
-                <img
-                  src={heroData.image}
-                  alt={heroData.image}
-                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl dark:shadow-gray-900/50 border-8 border-white dark:border-gray-800 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300"
-                />
-              </div>
-
-              {heroData.floatingIcons.map((tech, index) => {
-                const positions = [
-                  "top-0 left-20",
-                  "top-0 right-0",
-                  "bottom-0 left-10",
-                  "bottom-10 right-12",
-                  "top-20 left-0",
-                ];
-                return (
-                  <div
-                    key={tech.id}
-                    className={`absolute ${positions[index]} w-16 h-16 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 flex items-center justify-center hover:scale-110 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-float cursor-pointer`}
-                    style={{
-                      animationDelay: `${index * 0.5}s`,
-                    }}
-                  >
-                    <i
-                      className={`${tech.icon} text-2xl text-gray-700 dark:text-gray-300`}
-                    ></i>
-                  </div>
-                );
-              })}
+            <div className="hidden lg:flex justify-center items-center" data-aos="fade-left">
+              {renderProfileImage()}
             </div>
           </div>
         </div>
