@@ -24,7 +24,7 @@ const heroData = {
     {
       id: 3,
       year: "2026",
-      title: "Mobile Backend Developer (Dart)",
+      title: "Mobile Backend Developer",
       description:
         "Mengembangkan dan mengoptimalkan sisi backend aplikasi mobile menggunakan bahasa pemrograman Dart untuk performa sistem yang andal dan terintegrasi.",
     },
