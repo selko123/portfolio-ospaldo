@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react"; 
-
+import { useState, useEffect } from "react";
 
 const technicalSkillsData = [
     {
@@ -12,8 +11,9 @@ const technicalSkillsData = [
     {
         id: 2,
         category: "Backend Development",
-        skills: [{ name: "Python", level: 90, icon: "bxl-python", color: "#3776AB" },
-                 { name: "Golang", level: 85, icon: "bxl-go-lang", color: "#00ADD8" },
+        skills: [
+            { name: "Python", level: 90, icon: "bxl-python", color: "#3776AB" },
+            { name: "Golang", level: 85, icon: "bxl-go-lang", color: "#00ADD8" },
         ],
         icon: "bx-server",
         color: "#198754"
@@ -21,8 +21,8 @@ const technicalSkillsData = [
     {
         id: 3,
         category: "Database & Cloud",
-        skills: [{ name: "MySQL", level: 90, icon: "bx-cylinder", color: "#4479A1" },
-        
+        skills: [
+            { name: "MySQL", level: 90, icon: "bx-cylinder", color: "#4479A1" },
         ],
         icon: "bx-cloud",
         color: "#fd7e14"
@@ -111,15 +111,14 @@ const Skills = () => {
     const [hoveredTool, setHoveredTool] = useState(null);
     const [hoveredSoft, setHoveredSoft] = useState(null);
     const [hoveredCert, setHoveredCert] = useState(null);
+    const [selectedImage, setSelectedImage] = useState(null);
 
-    // --- FITUR AUTO TAB & AUTO SCROLL (PERBAIKAN) ---
     useEffect(() => {
         const handleHashChange = () => {
             const hash = window.location.hash;
             if (hash.startsWith("#cert-")) {
-                setActiveTab('certifications'); // Otomatis buka tab Sertifikat
-                
-                // Beri waktu agar tab berpindah, lalu scroll ke target
+                setActiveTab('certifications');
+
                 setTimeout(() => {
                     const targetId = hash.substring(1);
                     const element = document.getElementById(targetId);
@@ -131,7 +130,7 @@ const Skills = () => {
         };
 
         window.addEventListener("hashchange", handleHashChange);
-        handleHashChange(); // Jalankan saat load pertama kali
+        handleHashChange();
 
         return () => window.removeEventListener("hashchange", handleHashChange);
     }, []);
@@ -164,7 +163,6 @@ const Skills = () => {
         <section className="py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden" id="skills">
             <div className="container px-4 mx-auto">
                 <div className="max-w-7xl mx-auto">
-                    {/* Header */}
                     <div className="text-center mb-16" data-aos="fade-up">
                         <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
                             Skills & <span className="text-blue-600 dark:text-blue-400">Expertise</span>
@@ -174,7 +172,6 @@ const Skills = () => {
                         </p>
                     </div>
 
-                    {/* Tab Navigation */}
                     <div className="flex justify-center mb-12" data-aos="fade-up">
                         <div className="bg-white dark:bg-gray-900 p-1 flex flex-wrap justify-center rounded-full shadow-lg border border-gray-200 dark:border-gray-700">
                             {[
@@ -198,9 +195,6 @@ const Skills = () => {
                         </div>
                     </div>
 
-                    {/* --- KONTEN TAB --- */}
-
-                    {/* Technical Tab */}
                     {activeTab === 'technical' && (
                         <div className="grid lg:grid-cols-3 gap-8 animate-fade-in">
                             {technicalSkillsData.map((category) => {
@@ -230,7 +224,6 @@ const Skills = () => {
                         </div>
                     )}
 
-                    {/* Soft Skills Tab */}
                     {activeTab === 'soft' && (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
                             {softSkillsData.map((skill) => {
@@ -249,7 +242,6 @@ const Skills = () => {
                         </div>
                     )}
 
-                    {/* Tools Tab */}
                     {activeTab === 'tools' && (
                         <div className="grid lg:grid-cols-3 gap-8 animate-fade-in">
                             {toolsData.map((category) => {
@@ -274,20 +266,33 @@ const Skills = () => {
                         </div>
                     )}
 
-                    {/* Sertifikat Tab (PERBAIKAN ID) */}
                     {activeTab === 'certifications' && (
                         <div className="flex flex-wrap justify-center gap-8 animate-fade-in" data-aos="fade-up">
                             {certificationsData.map((cert) => (
-                                <div 
-                                    key={cert.id} 
-                                    id={`cert-${cert.id}`} // <--- TAMBAHKAN ID INI AGAR BISA DISCROLL
+                                <div
+                                    key={cert.id}
+                                    id={`cert-${cert.id}`}
                                     onMouseEnter={() => setHoveredCert(cert.id)}
                                     onMouseLeave={() => setHoveredCert(null)}
                                     className={`w-full max-w-sm bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-2 ${hoveredCert === cert.id ? 'border-blue-500 -translate-y-2' : 'border-transparent'}`}
                                 >
                                     <div className="relative overflow-hidden bg-gray-100 dark:bg-gray-800 aspect-video flex items-center justify-center border-b dark:border-gray-700">
                                         {cert.image ? (
-                                            <img src={cert.image} alt={cert.name} className={`w-full h-full object-contain transition-transform duration-500 ${hoveredCert === cert.id ? 'scale-105' : ''}`} />
+                                            <>
+                                                <img
+                                                    src={cert.image}
+                                                    alt={cert.name}
+                                                    onClick={() => setSelectedImage(cert.image)}
+                                                    className={`w-full h-full object-contain cursor-pointer transition-transform duration-500 ${hoveredCert === cert.id ? 'scale-105' : ''}`}
+                                                />
+                                                <button
+                                                    onClick={() => setSelectedImage(cert.image)}
+                                                    className="absolute bottom-3 right-3 px-3 py-1.5 bg-black/75 hover:bg-black text-white text-xs font-semibold rounded-full flex items-center gap-1.5 shadow-lg transition-all duration-300 z-10"
+                                                >
+                                                    <i className="bx bx-show text-sm"></i>
+                                                    <span>Lihat</span>
+                                                </button>
+                                            </>
                                         ) : (
                                             <div className="flex items-center justify-center h-full text-gray-400"><i className="bx bx-image text-5xl"></i></div>
                                         )}
@@ -307,6 +312,28 @@ const Skills = () => {
                     )}
                 </div>
             </div>
+
+            {selectedImage && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+                    onClick={() => setSelectedImage(null)}
+                >
+                    <div className="relative max-w-4xl w-full flex justify-center">
+                        <button
+                            onClick={() => setSelectedImage(null)}
+                            className="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300 transition-colors"
+                        >
+                            <i className="bx bx-x"></i>
+                        </button>
+                        <img
+                            src={selectedImage}
+                            alt="Preview"
+                            className="max-h-[85vh] w-auto object-contain rounded-lg shadow-2xl"
+                            onClick={(e) => e.stopPropagation()}
+                        />
+                    </div>
+                </div>
+            )}
         </section>
     );
 };
